@@ -105,7 +105,7 @@ public final class AppUpdateManager {
                     JSONObject release = new JSONObject(response.body().string());
                     String latestVersion = release.getString("tag_name");
                     if (compareVersions(latestVersion, BuildConfig.VERSION_NAME) <= 0) {
-                        mainHandler.post(() -> finishUpdateCheck(this::showUpToDate));
+                        mainHandler.post(() -> finishUpdateCheck(AppUpdateManager.this::showUpToDate));
                         return;
                     }
 
