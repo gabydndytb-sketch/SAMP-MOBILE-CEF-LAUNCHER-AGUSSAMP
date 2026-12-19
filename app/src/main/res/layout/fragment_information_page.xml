@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:src="@drawable/launcher_bg"
+        android:src="@drawable/crown_mp_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -55,7 +55,7 @@
                 android:layout_width="@dimen/_28sdp"
                 android:layout_height="@dimen/_28sdp"
                 android:contentDescription="@string/alyn_sa_mp"
-                android:src="@drawable/samp_logo" />
+                android:src="@drawable/crown_mp_logo" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -68,7 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
-                    android:text="Gazda TaxGuz"
+                    android:text="CROWN.MP"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/_12ssp" />
 
@@ -77,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat"
                     android:letterSpacing="0.05"
-                    android:text="TAXGUZ PLAY • MOBIL"
+                    android:text="SERVER SA-MP • ROLEPLAY"
                     android:textColor="#8FA3B8"
                     android:textSize="@dimen/_6ssp" />
             </LinearLayout>
@@ -130,7 +130,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/montserrat"
-            android:text="v1.0.0 • android"
+            android:text="CROWN.MP • ANDROID"
             android:textColor="#66FFFFFF"
             android:textSize="@dimen/_6ssp" />
 
@@ -162,7 +162,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
-                    android:text="TaxGuz:7777"
+                    android:text="188.165.192.24:5223"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/_9ssp" />
             </LinearLayout>
@@ -186,7 +186,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
-                    android:text="AGUSSAMP RP"
+                    android:text="CROWN.MP RP"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/_9ssp" />
             </LinearLayout>
@@ -327,9 +327,12 @@
 
         <!-- Tombol Menu: Check Update (Super Tipis/Ramping) -->
         <LinearLayout
+            android:id="@+id/btnCheckUpdates"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_26sdp"
             android:background="@drawable/bg_glass_row"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/_12sdp"
@@ -393,7 +396,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_6sdp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="TaxGuz:7777"
+                android:text="188.165.192.24:5223"
                 android:textColor="#FFFFFF"
                 android:textSize="@dimen/_8ssp" />
         </LinearLayout>

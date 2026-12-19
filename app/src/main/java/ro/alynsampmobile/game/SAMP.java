@@ -19,6 +19,7 @@ import java.util.Objects;
 
 import ro.alynsampmobile.game.ui.UI;
 import ro.alynsampmobile.launcher.utils.SignatureChecker;
+import ro.alynsampmobile.launcher.utils.ImmersiveMode;
 
 @Obfuscate
 public class SAMP extends GTASA {
@@ -165,6 +166,7 @@ public class SAMP extends GTASA {
         loadLibraries();
 
         super.onCreate(savedInstanceState);
+        ImmersiveMode.hideSystemBars(this);
         Toast.makeText(this, "SA-MP Mobile a pornit", Toast.LENGTH_LONG).show();
 
         // delete MINFO.BIN and CINFO.BIN if they exist

@@ -52,7 +52,7 @@ void dump_register(int signal, siginfo_t* info, void* ctx)
 			"SIGIOT", "SIGBUS", "SIGFPE", "SIGKILL", "SIGUSR1", "SIGSEGV"};
 
 	crash_log(" ");
-	crash_log("========== TaxGuz Launcher Crashed ==========");
+	crash_log("========== CROWN.MP Crashed ==========");
 
 	logDeviceInfo();
 	logLastInfo();

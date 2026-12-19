@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:src="@drawable/launcher_bg"
+        android:src="@drawable/crown_mp_background"
         android:alpha="0.55"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -47,7 +47,7 @@
             android:layout_width="@dimen/_100sdp"
             android:layout_height="@dimen/_100sdp"
             android:scaleType="fitCenter"
-            app:srcCompat="@drawable/samp_logo" />
+            app:srcCompat="@drawable/crown_mp_logo" />
 
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/loading_bar"

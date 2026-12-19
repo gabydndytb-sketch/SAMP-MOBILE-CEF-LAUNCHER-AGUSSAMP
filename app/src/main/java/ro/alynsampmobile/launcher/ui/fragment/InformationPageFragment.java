@@ -18,6 +18,7 @@ import androidx.fragment.app.Fragment;
 
 import com.joom.paranoid.Obfuscate;
 
+import ro.alynsampmobile.launcher.MainActivity;
 import ro.alynsampmobile.launcher.R;
 import ro.alynsampmobile.launcher.databinding.FragmentInformationPageBinding;
 import ro.alynsampmobile.launcher.utils.SampQuery;
@@ -67,6 +68,12 @@ public class InformationPageFragment extends Fragment {
 
         // Refresh button listener
         binding.btnRefreshServer.setOnClickListener(v -> refreshServerInfo());
+
+        binding.btnCheckUpdates.setOnClickListener(v -> {
+            if (requireActivity() instanceof MainActivity mainActivity) {
+                mainActivity.checkForUpdatesManually();
+            }
+        });
 
         // Play button listener
         binding.btnPlay.setOnClickListener(v -> launchGame());

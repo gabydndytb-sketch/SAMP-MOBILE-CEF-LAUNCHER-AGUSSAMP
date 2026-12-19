@@ -111,8 +111,10 @@ void Patches::apply()
 
 	allocPlayers();
 
-	// Menu_SwitchOffToGame call in StartGameScreen::OnNewGameCheck
-	Memory::nop(g_saSym->Abs<uintptr_t>(addr::Menu_SwitchOffToGame_StartGameScreen_OnNewGameCheck), 2);
+	if (!Client::offlineMode()) {
+		// Online mode stays on the loading screen until the server spawns the player.
+		Memory::nop(g_saSym->Abs<uintptr_t>(addr::Menu_SwitchOffToGame_StartGameScreen_OnNewGameCheck), 2);
+	}
 
 	// Reveal all zones
 	Memory::writeMemory(g_saSym->GetSymbol<uintptr_t>("_ZN9CTheZones12ZonesVisitedE"), (uintptr_t) "\x01", 100); // CTheZones::ZonesVisited[10][10]

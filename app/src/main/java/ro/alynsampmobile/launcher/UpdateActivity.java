@@ -25,6 +25,7 @@ import androidx.core.app.NotificationCompat;
 import com.google.android.material.textview.MaterialTextView;
 import com.joom.paranoid.Obfuscate;
 
+import ro.alynsampmobile.launcher.utils.ImmersiveMode;
 import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
@@ -38,6 +39,14 @@ public class UpdateActivity extends AppCompatActivity {
     public enum UpdateMode {
         Undefined,
         GameUpdate
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            ImmersiveMode.hideSystemBars(this);
+        }
     }
 
     public enum GameStatus {
@@ -209,6 +218,7 @@ public class UpdateActivity extends AppCompatActivity {
         overridePendingTransition(0, 0);
         requestWindowFeature(1);
         setContentView(R.layout.activity_update);
+        ImmersiveMode.hideSystemBars(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         boolean skipCheck = getIntent().getBooleanExtra("skip_check", false);

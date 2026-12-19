@@ -228,15 +228,6 @@ void Client::process()
 			pGame->FindPlayerPed()->SetTargetRotation(72.8293);
 			pGame->NewVehicle(411, mat.pos.x, mat.pos.y + 5.0f, mat.pos.z, 0.0f, false);
 
-			if (!g_saSym->GetSymbol("_ZZ20Menu_SwitchOffToGamevE12bInitWidgets")) {
-				spdlog::info("Widgets not inited");
-				auto fn = g_saSym->GetSymbol<uintptr_t>("_Z20Menu_SwitchOffToGamev");
-				if (fn) {
-					Memory::callFunction((void*)fn);
-				} else {
-					spdlog::error("_Z20Menu_SwitchOffToGamev symbol not found, skipping.");
-				}
-			}
 		}
 
 		gameInited = true;

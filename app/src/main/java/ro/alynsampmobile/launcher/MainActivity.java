@@ -36,6 +36,7 @@ import ro.alynsampmobile.launcher.ui.fragment.InformationPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.ServersPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.SettingsPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.SupportPageFragment;
+import ro.alynsampmobile.launcher.utils.ImmersiveMode;
 import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
@@ -59,6 +60,7 @@ public class MainActivity extends AppCompatActivity implements MaxAdListener, Ma
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ImmersiveMode.hideSystemBars(this);
 
         appUpdateManager = new AppUpdateManager(this);
         appUpdateManager.checkForUpdate();
@@ -283,11 +285,25 @@ public class MainActivity extends AppCompatActivity implements MaxAdListener, Ma
     }
 
     @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            ImmersiveMode.hideSystemBars(this);
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         if (appUpdateManager != null) {
             appUpdateManager.onDestroy();
         }
         super.onDestroy();
+    }
+
+    public void checkForUpdatesManually() {
+        if (appUpdateManager != null) {
+            appUpdateManager.checkForUpdate(true);
+        }
     }
 
     void createInterstitialAd() {

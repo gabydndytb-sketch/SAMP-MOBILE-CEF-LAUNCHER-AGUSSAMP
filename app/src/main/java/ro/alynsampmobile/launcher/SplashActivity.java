@@ -33,6 +33,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 import pub.devrel.easypermissions.EasyPermissions;
 import ro.alynsampmobile.launcher.utils.Logcat;
+import ro.alynsampmobile.launcher.utils.ImmersiveMode;
 import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
@@ -70,6 +71,7 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+        ImmersiveMode.hideSystemBars(this);
 
         getExternalFilesDir(null);
         getObbDir();
@@ -95,12 +97,20 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
         glSurfaceView = findViewById(R.id.surface);
         glSurfaceView.setRenderer(this);
 
-        Toast.makeText(this, "Lansator TaxGuz v" + BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "CROWN.MP v" + BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show();
 
         if (EasyPermissions.hasPermissions(this, permissions)) {
             startApp();
         } else {
             EasyPermissions.requestPermissions(this, "Permite accesul solicitat de aplicație", PERMISSION_REQUEST_CODE, permissions);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            ImmersiveMode.hideSystemBars(this);
         }
     }
 

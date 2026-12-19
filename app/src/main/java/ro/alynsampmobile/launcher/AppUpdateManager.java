@@ -52,7 +52,10 @@ public final class AppUpdateManager {
             .callTimeout(15, TimeUnit.MINUTES)
             .build();
 
+    private Call updateCheckCall;
     private Call activeCall;
+    private boolean updateCheckInProgress;
+    private boolean updateCheckRequestedByUser;
     private ProgressDialog progressDialog;
     private File pendingInstallFile;
 
@@ -61,17 +64,35 @@ public final class AppUpdateManager {
     }
 
     public void checkForUpdate() {
+        checkForUpdate(false);
+    }
+
+    public void checkForUpdate(boolean userInitiated) {
+        if (userInitiated) {
+            updateCheckRequestedByUser = true;
+            Toast.makeText(activity, "Se verifică actualizările...", Toast.LENGTH_SHORT).show();
+        }
+        if (updateCheckInProgress) {
+            return;
+        }
+        updateCheckInProgress = true;
+
         Request request = new Request.Builder()
                 .url(RELEASE_API)
                 .header("Accept", "application/vnd.github+json")
                 .header("User-Agent", "SAMP-Mobile-Launcher")
                 .build();
 
-        activeCall = httpClient.newCall(request);
-        activeCall.enqueue(new Callback() {
+        updateCheckCall = httpClient.newCall(request);
+        updateCheckCall.enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
+                if (call.isCanceled()) {
+                    return;
+                }
                 Log.w(TAG, "Could not check for app updates", e);
+                mainHandler.post(() -> finishUpdateCheck(() ->
+                        showDownloadError("Nu s-a putut verifica actualizarea. Verifică conexiunea la internet și încearcă din nou.")));
             }
 
             @Override
@@ -84,16 +105,45 @@ public final class AppUpdateManager {
                     JSONObject release = new JSONObject(response.body().string());
                     String latestVersion = release.getString("tag_name");
                     if (compareVersions(latestVersion, BuildConfig.VERSION_NAME) <= 0) {
+                        mainHandler.post(() -> finishUpdateCheck(this::showUpToDate));
                         return;
                     }
 
                     String downloadUrl = findApkDownloadUrl(release.getJSONArray("assets"));
-                    mainHandler.post(() -> showUpdatePrompt(latestVersion, downloadUrl));
+                    mainHandler.post(() -> finishUpdateCheck(
+                            () -> showUpdatePrompt(latestVersion, downloadUrl), true));
                 } catch (IOException | JSONException | NumberFormatException e) {
                     Log.w(TAG, "Could not read the latest app release", e);
+                    mainHandler.post(() -> finishUpdateCheck(() ->
+                            showDownloadError("Nu s-a putut verifica actualizarea. Încearcă din nou mai târziu.")));
                 }
             }
         });
+    }
+
+    private void finishUpdateCheck(Runnable userResult) {
+        finishUpdateCheck(userResult, false);
+    }
+
+    private void finishUpdateCheck(Runnable userResult, boolean showWhenAutomatic) {
+        boolean notifyUser = updateCheckRequestedByUser;
+        updateCheckRequestedByUser = false;
+        updateCheckInProgress = false;
+        updateCheckCall = null;
+
+        if (activity.isFinishing() || activity.isDestroyed()
+                || (!notifyUser && !showWhenAutomatic)) {
+            return;
+        }
+        userResult.run();
+    }
+
+    private void showUpToDate() {
+        new AlertDialog.Builder(activity)
+                .setTitle("Actualizări")
+                .setMessage("Folosești cea mai recentă versiune (" + BuildConfig.VERSION_NAME + ").")
+                .setPositiveButton("Bine", null)
+                .show();
     }
 
     private static int compareVersions(String latestVersion, String currentVersion) {
@@ -351,6 +401,9 @@ public final class AppUpdateManager {
     }
 
     public void onDestroy() {
+        if (updateCheckCall != null) {
+            updateCheckCall.cancel();
+        }
         if (activeCall != null) {
             activeCall.cancel();
         }

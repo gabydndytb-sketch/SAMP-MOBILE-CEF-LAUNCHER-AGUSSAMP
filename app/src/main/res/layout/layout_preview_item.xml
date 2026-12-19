@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_100sdp"
         android:scaleType="centerCrop"
-        android:src="@drawable/samp_logo"
+        android:src="@drawable/crown_mp_logo"
         tools:ignore="ContentDescription" />
 
     <ScrollView
