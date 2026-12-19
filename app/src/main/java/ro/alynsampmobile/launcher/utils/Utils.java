@@ -80,8 +80,8 @@ public class Utils {
                     return json.optBoolean("app_server_status", true);
                 }
             } catch (IOException | JSONException e) {
-                System.out.println("Failed to get app status: " + e.getMessage());
-                return false;
+                System.out.println("App status endpoint unavailable; allowing launch: " + e.getMessage());
+                return true;
             }
         });
 
