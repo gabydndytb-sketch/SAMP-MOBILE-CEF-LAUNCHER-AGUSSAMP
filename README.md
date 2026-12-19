@@ -84,6 +84,17 @@ Release APK:
 app\build\outputs\apk\release\app-release.apk
 ```
 
+## Unduh APK di ponsel
+
+Workflow GitHub Actions akan membuat APK debug secara otomatis setelah perubahan masuk ke branch `main`. Untuk menjalankannya manual, buka tab **Actions**, pilih **Build Android APK**, lalu tekan **Run workflow**.
+
+Setelah proses build berhasil:
+
+1. Buka workflow **Build Android APK** yang terbaru di tab **Actions**.
+2. Pada bagian **Artifacts**, unduh `SAMP-Mobile-APK`.
+3. Ekstrak ZIP yang terunduh, lalu buka `alyn_sampmobile.apk` di ponsel untuk menginstal.
+4. Jika Android meminta izin, izinkan instalasi dari browser atau aplikasi pengelola file yang digunakan.
+
 ## Konfigurasi HTML CEF / WebView
 
 Lokasi penyimpanan file HTML untuk antarmuka WebView/CEF:
