@@ -72,27 +72,8 @@
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/_12ssp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/montserrat"
-                    android:letterSpacing="0.05"
-                    android:text="SERVER SA-MP • ROLEPLAY"
-                    android:textColor="#8FA3B8"
-                    android:textSize="@dimen/_6ssp" />
             </LinearLayout>
         </LinearLayout>
-
-        <!-- Deskripsi Singkat -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:fontFamily="@font/montserrat"
-            android:lineSpacingExtra="@dimen/_2sdp"
-            android:text="Lansator SA:MP CEF pentru telefon • v21"
-            android:textColor="#B0C4D8"
-            android:textSize="@dimen/_8ssp" />
 
         <!-- Status Online -->
         <LinearLayout
@@ -121,27 +102,15 @@
                 android:textSize="@dimen/_7ssp" />
         </LinearLayout>
 
-        <!-- Spacer & Versi -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_10sdp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/montserrat"
-            android:text="CROWN.MP • ANDROID"
-            android:textColor="#66FFFFFF"
-            android:textSize="@dimen/_6ssp" />
-
-        <!-- Server Info (IP & Gamemode) -->
+        <!-- Keep the server fields bound for the refresh flow, but omit them from the launcher UI. -->
         <LinearLayout
             android:id="@+id/serverCardsLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_4sdp"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -325,24 +294,24 @@
                 app:tint="#88FFFFFF" />
         </LinearLayout>
 
-        <!-- Tombol Menu: Check Update (Super Tipis/Ramping) -->
+        <!-- Rounded CROWN.MP update action -->
         <LinearLayout
             android:id="@+id/btnCheckUpdates"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_26sdp"
-            android:background="@drawable/bg_glass_row"
+            android:layout_height="@dimen/_30sdp"
+            android:background="@drawable/bg_update_action"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="@dimen/_12sdp"
+            android:paddingStart="@dimen/_10sdp"
             android:paddingEnd="@dimen/_10sdp">
 
             <ImageView
-                android:layout_width="@dimen/_12sdp"
-                android:layout_height="@dimen/_12sdp"
-                android:src="@drawable/ic_refresh"
-                app:tint="#00E5FF" />
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:contentDescription="@null"
+                android:src="@drawable/crown_mp_logo" />
 
             <TextView
                 android:layout_width="0dp"
@@ -375,7 +344,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <!-- IP Pill -->
+        <!-- Keep the server address view for binding compatibility without showing it. -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_24sdp"
@@ -383,7 +352,8 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/_8sdp"
-            android:paddingEnd="@dimen/_10sdp">
+            android:paddingEnd="@dimen/_10sdp"
+            android:visibility="gone">
 
             <View
                 android:layout_width="@dimen/_5sdp"
