@@ -41,6 +41,7 @@ import ro.alynsampmobile.launcher.utils.Utils;
 @Obfuscate
 public class MainActivity extends AppCompatActivity implements MaxAdListener, MaxAdViewAdListener {
     private MaxInterstitialAd interstitialAd = null;
+    private AppUpdateManager appUpdateManager;
 
     private int retryAttempt;
     private int selectedTab = 1;
@@ -58,6 +59,9 @@ public class MainActivity extends AppCompatActivity implements MaxAdListener, Ma
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        appUpdateManager = new AppUpdateManager(this);
+        appUpdateManager.checkForUpdate();
 
         try {
             if (interstitialAd == null && !Utils.isTester(this)) {
@@ -268,6 +272,22 @@ public class MainActivity extends AppCompatActivity implements MaxAdListener, Ma
                 selectedTab = 4;
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (appUpdateManager != null) {
+            appUpdateManager.onResume();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (appUpdateManager != null) {
+            appUpdateManager.onDestroy();
+        }
+        super.onDestroy();
     }
 
     void createInterstitialAd() {

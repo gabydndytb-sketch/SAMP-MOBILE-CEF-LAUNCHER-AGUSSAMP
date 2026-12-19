@@ -95,6 +95,8 @@ Setelah proses build berhasil:
 3. Ekstrak ZIP yang terunduh, lalu buka `alyn_sampmobile.apk` di ponsel untuk menginstal.
 4. Jika Android meminta izin, izinkan instalasi dari browser atau aplikasi pengelola file yang digunakan.
 
+Setelah versi dengan fitur update di dalam aplikasi terpasang, launcher akan memeriksa GitHub Releases saat dibuka. Jika ada versi baru, pilih **Actualizează** untuk mengunduh APK, lalu konfirmasi pemasangan di Android.
+
 ## Konfigurasi HTML CEF / WebView
 
 Lokasi penyimpanan file HTML untuk antarmuka WebView/CEF:
