@@ -49,7 +49,7 @@
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:singleLine="true"
-            android:text="name"
+            android:text="nume"
             android:textColor="#FFFFFF"
             android:textSize="@dimen/_8sdp"
             android:textStyle="bold" />

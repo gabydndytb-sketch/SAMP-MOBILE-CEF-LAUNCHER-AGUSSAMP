@@ -725,7 +725,7 @@ DECL_HOOK(int, CRadar_SetCoordBlip, uint32_t BlpType, sa::CVector vecPosition, u
 			pGame->FindPlayerPed()->m_ped->SetMatrix((sa::CMatrix &)mat);
 		}
 
-		pUI->chat()->addInfoMessage("-> Teleported to: %.2f %.2f %.2f", vecPosition.x, vecPosition.y, vecPosition.z);
+		pUI->chat()->addInfoMessage("-> Te-ai teleportat la: %.2f %.2f %.2f", vecPosition.x, vecPosition.y, vecPosition.z);
 	}
 
 	if (pNetGame && !strncmp(pScriptName, "CODEWAY", 7))

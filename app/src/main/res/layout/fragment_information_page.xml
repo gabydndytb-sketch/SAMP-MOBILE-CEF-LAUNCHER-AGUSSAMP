@@ -68,7 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat_bold"
-                    android:text="taxGuz Host"
+                    android:text="Gazda TaxGuz"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/_12ssp" />
 
@@ -77,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat"
                     android:letterSpacing="0.05"
-                    android:text="TAXGUZ PLAY • MOBILE"
+                    android:text="TAXGUZ PLAY • MOBIL"
                     android:textColor="#8FA3B8"
                     android:textSize="@dimen/_6ssp" />
             </LinearLayout>
@@ -90,7 +90,7 @@
             android:layout_marginTop="@dimen/_10sdp"
             android:fontFamily="@font/montserrat"
             android:lineSpacingExtra="@dimen/_2sdp"
-            android:text="Project Phone CEF SA:MP Launcher V21."
+            android:text="Lansator SA:MP CEF pentru telefon • v21"
             android:textColor="#B0C4D8"
             android:textSize="@dimen/_8ssp" />
 
@@ -116,7 +116,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_4sdp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="0/100 Online"
+                android:text="0/100 conectați"
                 android:textColor="#FFFFFF"
                 android:textSize="@dimen/_7ssp" />
         </LinearLayout>
@@ -153,7 +153,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat"
-                    android:text="ADDRESS"
+                    android:text="ADRESĂ"
                     android:textColor="#8FA3B8"
                     android:textSize="@dimen/_6ssp" />
 
@@ -177,7 +177,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/montserrat"
-                    android:text="GAMEMODE"
+                    android:text="MOD DE JOC"
                     android:textColor="#8FA3B8"
                     android:textSize="@dimen/_6ssp" />
 
@@ -242,7 +242,7 @@
                 android:layout_width="@dimen/_16sdp"
                 android:layout_height="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:contentDescription="Player Icon"
+                android:contentDescription="Pictogramă jucător"
                 android:src="@android:drawable/ic_menu_myplaces"
                 app:tint="#00E5FF" />
 
@@ -260,7 +260,7 @@
                     android:layout_height="match_parent"
                     android:background="@null"
                     android:fontFamily="@font/montserrat_bold"
-                    android:hint="Username / UCP"
+                    android:hint="Utilizator / UCP"
                     android:imeOptions="actionDone"
                     android:inputType="textNoSuggestions|textVisiblePassword"
                     android:maxLength="24"
@@ -313,7 +313,7 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_weight="1"
                 android:fontFamily="@font/montserrat"
-                android:text="Join Discord Server"
+                android:text="Intră pe serverul Discord"
                 android:textColor="#D0DCE8"
                 android:textSize="@dimen/_8ssp" />
 
@@ -347,7 +347,7 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_weight="1"
                 android:fontFamily="@font/montserrat"
-                android:text="Check for Updates"
+                android:text="Verifică actualizările"
                 android:textColor="#D0DCE8"
                 android:textSize="@dimen/_8ssp" />
 
@@ -471,7 +471,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/montserrat_bold"
-            android:text="Play Game"
+            android:text="Joacă"
             android:textColor="#0A1628"
             android:textSize="@dimen/_10ssp" />
 

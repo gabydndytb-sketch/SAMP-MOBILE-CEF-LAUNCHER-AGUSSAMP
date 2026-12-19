@@ -105,9 +105,9 @@ public class Utils {
         System.out.println("showAppStatusWarning");
 
         try {
-            new AlertDialog.Builder(activity).setTitle("Status:")
-                    .setMessage("App server is down, make sure you have the latest version of the client. If the problem persists, contact the developer.")
-                    .setPositiveButton("Ok", null).setCancelable(false).show();
+            new AlertDialog.Builder(activity).setTitle("Starea serverului")
+                    .setMessage("Serverul aplicației nu răspunde. Asigură-te că ai cea mai recentă versiune a clientului. Dacă problema persistă, contactează dezvoltatorul.")
+                    .setPositiveButton("Bine", null).setCancelable(false).show();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -290,13 +290,13 @@ public class Utils {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
-                callback.onError("Failed to load FAQs");
+                callback.onError("Nu s-au putut încărca întrebările frecvente.");
             }
 
             @Override
             public void onResponse(Call call, Response response) throws IOException {
                 if (!response.isSuccessful()) {
-                    callback.onError("Failed to load FAQs. Error code: " + response.code());
+                    callback.onError("Nu s-au putut încărca întrebările frecvente. Cod de eroare: " + response.code());
                     return;
                 }
 
@@ -320,7 +320,7 @@ public class Utils {
 
                     new Handler(Looper.getMainLooper()).post(() -> callback.onSuccess(faqList));
                 } catch (JSONException e) {
-                    callback.onError("Failed to parse FAQs");
+                    callback.onError("Nu s-au putut procesa întrebările frecvente.");
                 }
             }
         });

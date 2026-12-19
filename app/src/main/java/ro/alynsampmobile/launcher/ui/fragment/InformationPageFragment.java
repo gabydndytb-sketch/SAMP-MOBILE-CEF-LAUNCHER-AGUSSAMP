@@ -90,7 +90,7 @@ public class InformationPageFragment extends Fragment {
     }
 
     private void refreshServerInfo() {
-        binding.onlinePlayersCount.setText("Loading...");
+        binding.onlinePlayersCount.setText("Se încarcă...");
         new Thread(() -> {
             try {
                 SampQuery sampQuery = new SampQuery(DEFAULT_HOST, DEFAULT_PORT);
@@ -109,7 +109,7 @@ public class InformationPageFragment extends Fragment {
                     if (isAdded() && getActivity() != null) {
                         getActivity().runOnUiThread(() -> {
                             if (binding != null) {
-                                binding.onlinePlayersCount.setText("Offline");
+                                binding.onlinePlayersCount.setText("Deconectat");
                             }
                         });
                     }
@@ -131,17 +131,17 @@ public class InformationPageFragment extends Fragment {
     private void launchGame() {
         String nickname = binding.usernameInput.getText().toString().trim();
         if (nickname.isEmpty()) {
-            Toast.makeText(requireContext(), "Please enter Username / UCP first!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Introdu mai întâi numele de utilizator / UCP.", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (nickname.length() > 24) {
-            Toast.makeText(requireContext(), "Username cannot exceed 24 characters!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Numele de utilizator nu poate depăși 24 de caractere.", Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (!Utils.isOnline(requireActivity())) {
-            Toast.makeText(requireContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Fără conexiune la internet.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -173,7 +173,7 @@ public class InformationPageFragment extends Fragment {
             startActivity(intent);
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(requireContext(), "Failed to start game: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Jocul nu a putut porni: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 

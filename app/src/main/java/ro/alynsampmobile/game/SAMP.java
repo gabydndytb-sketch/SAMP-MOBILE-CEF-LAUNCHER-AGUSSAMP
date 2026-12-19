@@ -165,7 +165,7 @@ public class SAMP extends GTASA {
         loadLibraries();
 
         super.onCreate(savedInstanceState);
-        Toast.makeText(this, "SA-MP Mobile Started", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "SA-MP Mobile a pornit", Toast.LENGTH_LONG).show();
 
         // delete MINFO.BIN and CINFO.BIN if they exist
         File minfo = new File(getExternalFilesDir(null), "MINFO.BIN");

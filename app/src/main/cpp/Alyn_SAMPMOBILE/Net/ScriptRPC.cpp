@@ -484,7 +484,7 @@ void ScrSetPlayerSkin(RPCParameters* rpcParams)
 		}
 	}
 	else {
-		if (pUI) pUI->chat()->addDebugMessage("Warning: SetPlayerSkin %d isn't a valid ped model.", iModel);
+		if (pUI) pUI->chat()->addDebugMessage("Atentie: modelul %d pentru aspectul jucatorului nu este valid.", iModel);
 	}
 }
 
@@ -704,7 +704,7 @@ void ScrShowTextDraw(RPCParameters* rpcParams)
 		pTextDrawPool->New(wTextDrawID, &textDrawTransmit, szText);
 	}
 	else {
-		if (pUI) pUI->chat()->addInfoMessage("Warning: ignoring large TetDraw size=%u", wTextLength);
+		if (pUI) pUI->chat()->addInfoMessage("Atentie: se ignora un text prea mare (dimensiune=%u).", wTextLength);
 	}
 }
 
@@ -1925,7 +1925,7 @@ void ScrPlayAudioStream(RPCParameters* rpcParams)
 	bsData.Read(byteUsePos);
 
 	if (pUI) {
-		pUI->chat()->addInfoMessage("[Audio Stream]: %s", szUrl);
+		pUI->chat()->addInfoMessage("[Flux audio]: %s", szUrl);
 	}
 
 	if (pAudioStream) {

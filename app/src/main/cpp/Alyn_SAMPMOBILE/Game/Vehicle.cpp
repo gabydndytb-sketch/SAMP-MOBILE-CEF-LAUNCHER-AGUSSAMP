@@ -110,7 +110,7 @@ CVehicle::CVehicle(int iType, float fX, float fY, float fZ, float fRotation, boo
 
 		m_pVehicle = ((sa::CTrain*) pCreatedTrain)->pLinkedToForward; // todo check this?
 		if (!m_pVehicle) {
-			if (pUI) pUI->chat()->addDebugMessage("Warning: bad train carriages");
+			if (pUI) pUI->chat()->addDebugMessage("Atentie: vagoane de tren invalide.");
 			m_entity = nullptr;
 			m_pVehicle = nullptr;
 			pCreatedTrain = nullptr;

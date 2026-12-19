@@ -154,7 +154,7 @@ void Plugin::MainLoop()
 		}
 	}
 	else {
-		pUI->chat()->addInfoMessage("-> You are muted");
+		pUI->chat()->addInfoMessage("-> Microfonul tau este dezactivat.");
 	}
 
 	uint8_t frameBuffer[Network::kMaxVoiceDataSize];

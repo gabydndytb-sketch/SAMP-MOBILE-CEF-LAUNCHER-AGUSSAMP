@@ -98,17 +98,17 @@ public class FavoriteServersFragment extends Fragment {
                     }
                     try {
                         if (Utils.addServerToFavorites(getActivity(), address.getText().toString())) {
-                            Toast.makeText(getActivity(), "Successfully added server to favorites.", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getActivity(), "Serverul a fost adăugat la favorite.", Toast.LENGTH_LONG).show();
                             dialog.dismiss();
                             refreshServers();
                         } else {
-                            Toast.makeText(getActivity(), "Server is already in favorites list.", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getActivity(), "Serverul se află deja în lista de favorite.", Toast.LENGTH_LONG).show();
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
                 } else {
-                    Toast.makeText(getActivity(), "Invalid host. (Use format HOST:PORT or HOST)", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "Adresă invalidă. Folosește formatul IP:PORT sau IP.", Toast.LENGTH_LONG).show();
                 }
             });
 

@@ -192,21 +192,21 @@ public class SettingsPageFragment extends Fragment {
             final String logs = logContent;
 
             new AlertDialog.Builder(requireContext())
-                    .setTitle("Kirim Log")
-                    .setMessage(logs.isEmpty() ? "No logs found." : (logs.length() > 2000 ? logs.substring(logs.length() - 2000) : logs))
-                    .setPositiveButton("OK", null)
-                    .setNegativeButton("Copy", (dialog, which) -> {
+                    .setTitle("Trimite jurnalul")
+                    .setMessage(logs.isEmpty() ? "Nu s-au găsit jurnale." : (logs.length() > 2000 ? logs.substring(logs.length() - 2000) : logs))
+                    .setPositiveButton("Bine", null)
+                    .setNegativeButton("Copiază", (dialog, which) -> {
                         android.content.ClipboardManager clipboard = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
                         android.content.ClipData clip = android.content.ClipData.newPlainText("Logcat", logs);
                         if (clipboard != null) {
                             clipboard.setPrimaryClip(clip);
-                            Toast.makeText(requireContext(), "Logs copied to clipboard!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), "Jurnalele au fost copiate.", Toast.LENGTH_SHORT).show();
                         }
                     })
                     .show();
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(requireContext(), "Logs unavailable.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Jurnalele nu sunt disponibile.", Toast.LENGTH_SHORT).show();
         }
     }
 

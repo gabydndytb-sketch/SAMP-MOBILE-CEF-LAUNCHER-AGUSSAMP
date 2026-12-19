@@ -107,8 +107,8 @@ NetGame::NetGame(const char* host, int port, const char* playerName, const char*
 	m_lanMode = false;
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("{FFFFFF}SA-MP {B9C9BF}" + Client::sampVersion() + " {FFFFFF}Started");
-		pUI->chat()->addInfoMessage("-> Use /clientcmds for client commands");
+		pUI->chat()->addDebugMessage("{FFFFFF}SA-MP {B9C9BF}" + Client::sampVersion() + " {FFFFFF}a pornit");
+		pUI->chat()->addInfoMessage("-> Foloseste /clientcmds pentru comenzile clientului");
 	}
 }
 
@@ -368,7 +368,7 @@ void NetGame::ShutdownForGameModeRestart()
 	}
 
 	if (pUI) {
-		pUI->chat()->addInfoMessage("The server is restarting..");
+		pUI->chat()->addInfoMessage("Serverul reporneste...");
 	}
 }
 
@@ -417,7 +417,7 @@ void NetGame::ProcessConnecting()
 {
 	if ((GetTickCount() - m_lastConnectAttempt) > 1000) {
 		if (pUI) {
-			pUI->chat()->addDebugMessage("Connecting to %s:%d...", m_host, m_port);
+			pUI->chat()->addDebugMessage("Se conecteaza la %s:%d...", m_host, m_port);
 		}
 
 		m_rakClient->Connect(m_host, m_port, 0, 0, 2);
@@ -528,7 +528,7 @@ void NetGame::Packet_AuthKey(Packet* pkt)
 void NetGame::Packet_ConnectAttemptFailed(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("The server didn't respond. Retrying..");
+		pUI->chat()->addDebugMessage("Serverul nu raspunde. Se reincarca...");
 	}
 
 	if (pAudioStream) {
@@ -545,7 +545,7 @@ void NetGame::Packet_ConnectAttemptFailed(Packet* pkt)
 void NetGame::Packet_NoFreeIncomingConnections(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("The server is full. Retrying..");
+		pUI->chat()->addDebugMessage("Serverul este plin. Se reincarca...");
 	}
 
 	if (Settings::voice()) {
@@ -558,7 +558,7 @@ void NetGame::Packet_NoFreeIncomingConnections(Packet* pkt)
 void NetGame::Packet_DisconnectionNotification(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Server closed the connection.");
+		pUI->chat()->addDebugMessage("Serverul a inchis conexiunea.");
 	}
 
 	if (pAudioStream) {
@@ -589,7 +589,7 @@ void NetGame::Packet_ConnectionSucceeded(Packet* pkt)
 	uiChallenge ^= iVersion;
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Connected. Joining the game...");
+		pUI->chat()->addDebugMessage("Conectat. Se intra in joc...");
 	}
 
 	SetGameState(GAMESTATE_AWAIT_JOIN);
@@ -621,21 +621,21 @@ void NetGame::Packet_ConnectionSucceeded(Packet* pkt)
 void NetGame::Packet_FailedInitializeEncription(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Failed to initialize encryption.");
+		pUI->chat()->addDebugMessage("Initializarea criptarii a esuat.");
 	}
 }
 
 void NetGame::Packet_ConnectionBanned(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("You are banned from this server.");
+		pUI->chat()->addDebugMessage("Ai interdictie pe acest server.");
 	}
 }
 
 void NetGame::Packet_InvalidPassword(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Wrong server password.");
+		pUI->chat()->addDebugMessage("Parola serverului este gresita.");
 	}
 	m_rakClient->Disconnect(0);
 }
@@ -647,7 +647,7 @@ void NetGame::Packet_ConnectionLost(Packet* pkt)
 	}
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Lost connection to the server. Reconnecting..");
+		pUI->chat()->addDebugMessage("Conexiunea cu serverul s-a intrerupt. Se reconecteaza...");
 	}
 
 	ShutdownForGameModeRestart();

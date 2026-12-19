@@ -67,7 +67,7 @@
                 android:layout_margin="@dimen/_1sdp"
                 android:background="@drawable/bg_key_cyan"
                 android:clickable="true"
-                android:contentDescription="Tampilkan tombol"
+                android:contentDescription="Afișează butoanele"
                 android:focusable="true"
                 android:padding="@dimen/_5sdp"
                 android:src="@drawable/ic_panel_apps" />

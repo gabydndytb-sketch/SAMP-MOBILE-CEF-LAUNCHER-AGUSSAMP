@@ -47,7 +47,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_scoreboard_pill"
-                android:text="Players: 1000"
+                android:text="Jucători: 1000"
                 android:textColor="#5EE7FF"
                 android:textSize="@dimen/_8sdp"
                 android:textStyle="bold"
@@ -81,7 +81,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="5"
-                android:text="NAME"
+                android:text="NUME"
                 android:textColor="#7F8FA6"
                 android:textSize="@dimen/_7sdp"
                 android:textStyle="bold" />
@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:gravity="end"
-                android:text="SCORE"
+                android:text="SCOR"
                 android:textColor="#7F8FA6"
                 android:textSize="@dimen/_7sdp"
                 android:textStyle="bold" />

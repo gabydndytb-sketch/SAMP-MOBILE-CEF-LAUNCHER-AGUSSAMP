@@ -208,9 +208,9 @@ void Client::process()
 
 		if (offline_mode) {
 			pUI->buttonpanel()->setVisible(false);
-			pUI->chat()->addInfoMessage("-> GTA: SA " + (VER_x32 ? std::string("v2.10 (armeabi-v7a)") : std::string("v2.10 (arm64-v8a)")) + " started");
-			pUI->chat()->addInfoMessage("-> Type /j to start jetpack");
-			pUI->chat()->addInfoMessage("-> Click on map to teleport anywhere");
+			pUI->chat()->addInfoMessage("-> GTA: SA " + (VER_x32 ? std::string("v2.10 (armeabi-v7a)") : std::string("v2.10 (arm64-v8a)")) + " a pornit");
+			pUI->chat()->addInfoMessage("-> Scrie /j pentru a porni jetpack-ul");
+			pUI->chat()->addInfoMessage("-> Apasa pe harta pentru a te teleporta");
 
 			pGame->ToggleCJWalk(false); // so we can restore nop
 			pGame->ToggleCJWalk(true);

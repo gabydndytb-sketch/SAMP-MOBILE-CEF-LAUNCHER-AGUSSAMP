@@ -23,7 +23,7 @@ CActorPool::~CActorPool()
 void CActorPool::New(NEW_ACTOR* pNewActor)
 {
 	if (m_pActors[pNewActor->ActorID]) {
-		if (pUI) pUI->chat()->addDebugMessage("Warning: actor %u was not deleted", pNewActor->ActorID);
+		if (pUI) pUI->chat()->addDebugMessage("Atentie: personajul %u nu a fost sters.", pNewActor->ActorID);
 		Delete(pNewActor->ActorID);
 	}
 

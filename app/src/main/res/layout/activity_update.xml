@@ -69,7 +69,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/montserrat_bold"
             android:letterSpacing="0.08"
-            android:text="GRAND THEATER   •   SINKRONISASI DATA"
+            android:text="DESCĂRCAREA DATELOR   •   SINCRONIZARE"
             android:textColor="#00DFEE"
             android:textSize="@dimen/_9ssp"
             android:textStyle="bold" />
@@ -89,7 +89,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="Memeriksa data"
+                android:text="Se verifică datele"
                 android:textColor="#FFFFFF"
                 android:textSize="@dimen/_20ssp"
                 android:textStyle="bold" />
@@ -130,7 +130,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat"
-                android:text="Memindai dan menyiapkan berkas permainan"
+                android:text="Se scanează și se pregătesc fișierele jocului"
                 android:textColor="#A0B0C0"
                 android:textSize="@dimen/_10ssp" />
 

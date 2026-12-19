@@ -115,7 +115,7 @@ void InitGame(RPCParameters* rpcParams)
 	spdlog::info("vehicleFriendlyFire, {}", pNetGame->m_netSet->vehicleFriendlyFire);
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Connected to {B9C9BF}%s", Encoding::cp2utf(pNetGame->m_hostName).c_str());
+		pUI->chat()->addDebugMessage("Conectat la {B9C9BF}%s", Encoding::cp2utf(pNetGame->m_hostName).c_str());
 		pUI->voicebutton()->setVisible(true);
 	}
 
@@ -384,29 +384,29 @@ void ConnectionRejected(RPCParameters* rpcParams)
 	switch (byteRejectReason) {
 		case REJECT_REASON_BAD_VERSION:
 			if (pUI) {
-				pUI->chat()->addInfoMessage("CONNECTION REJECTED: Incorrect Version.");
+				pUI->chat()->addInfoMessage("CONEXIUNE REFUZATA: Versiune incorecta.");
 			}
 
 			break;
 
 		case REJECT_REASON_BAD_NICKNAME:
 			if (pUI) {
-				pUI->chat()->addInfoMessage("CONNECTION REJECTED: Unacceptable NickName");
-				pUI->chat()->addInfoMessage("Please choose another nick between and 3-20 characters");
-				pUI->chat()->addInfoMessage("Please use only a-z, A-Z, 0-9");
-				pUI->chat()->addInfoMessage("Use /quit to exit or press ESC and select Quit Game");
+				pUI->chat()->addInfoMessage("CONEXIUNE REFUZATA: Porecla neacceptata.");
+				pUI->chat()->addInfoMessage("Alege o porecla cu 3-20 caractere.");
+				pUI->chat()->addInfoMessage("Foloseste doar literele a-z, A-Z si cifrele 0-9.");
+				pUI->chat()->addInfoMessage("Foloseste /quit pentru iesire sau apasa ESC si alege Iesire din joc.");
 			}
 			pNetGame->SetGameState(GAMESTATE_WAIT_CONNECT);
 			break;
 
 		case REJECT_REASON_BAD_MOD:
 			if (pUI) {
-				pUI->chat()->addInfoMessage("CONNECTION REJECTED: Bad mod version.");
+				pUI->chat()->addInfoMessage("CONEXIUNE REFUZATA: Versiune de mod invalida.");
 			}
 			break;
 		case REJECT_REASON_BAD_PLAYERID:
 			if (pUI) {
-				pUI->chat()->addInfoMessage("CONNECTION REJECTED: Unable to allocate a player slot.");
+				pUI->chat()->addInfoMessage("CONEXIUNE REFUZATA: Nu s-a putut aloca un loc pentru jucator.");
 			}
 			break;
 	}
@@ -529,7 +529,7 @@ void WorldPlayerAdd(RPCParameters* rpcParams)
 			}
 			else {
 				if (pUI) {
-					pUI->chat()->addDebugMessage("Warning: Couldn't spawn player(%u)", playerId);
+					pUI->chat()->addDebugMessage("Atentie: Nu s-a putut genera jucatorul (%u).", playerId);
 				}
 			}
 		}

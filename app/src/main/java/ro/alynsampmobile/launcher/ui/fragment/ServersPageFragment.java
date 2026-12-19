@@ -105,8 +105,8 @@ public class ServersPageFragment extends Fragment {
         } else if (title.equals(getString(R.string.offline_mode))) {
             AlertDialog alertDialog = new AlertDialog.Builder(getContext())
                     .setTitle(R.string.offline_mode)
-                    .setMessage("Are you sure you want to start the game in offline mode?")
-                    .setPositiveButton("Yes", (dialog, which) -> {
+                    .setMessage("Sigur vrei să pornești jocul în modul offline?")
+                    .setPositiveButton("Da", (dialog, which) -> {
                         requireActivity().getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit().putBoolean("offline_mode", true).apply();
                         // start game
                         try {
@@ -117,7 +117,7 @@ public class ServersPageFragment extends Fragment {
                             e.printStackTrace();
                         }
                     })
-                    .setNegativeButton("No", null)
+                    .setNegativeButton("Nu", null)
                     .create();
             alertDialog.show();
         }

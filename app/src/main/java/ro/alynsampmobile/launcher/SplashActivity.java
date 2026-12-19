@@ -95,12 +95,12 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
         glSurfaceView = findViewById(R.id.surface);
         glSurfaceView.setRenderer(this);
 
-        Toast.makeText(this, "TaxGuz Launcher v" + BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Lansator TaxGuz v" + BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show();
 
         if (EasyPermissions.hasPermissions(this, permissions)) {
             startApp();
         } else {
-            EasyPermissions.requestPermissions(this, "Allow app permisions", PERMISSION_REQUEST_CODE, permissions);
+            EasyPermissions.requestPermissions(this, "Permite accesul solicitat de aplicație", PERMISSION_REQUEST_CODE, permissions);
         }
     }
 
@@ -141,16 +141,16 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
         if (!Utils.isOnline(this)) {
             // dialog
             new AlertDialog.Builder(this)
-                    .setTitle("No internet connection!")
-                    .setMessage("Please connect to the internet and try again.")
-                    .setPositiveButton("Retry", (dialog, which) -> {
+                    .setTitle("Fără conexiune la internet")
+                    .setMessage("Conectează-te la internet și încearcă din nou.")
+                    .setPositiveButton("Reîncearcă", (dialog, which) -> {
                         dialog.dismiss();
                         startApp();
-                    }).setNegativeButton("Offline Mode", (dialog, which) -> {
+                    }).setNegativeButton("Mod offline", (dialog, which) -> {
                         AlertDialog alertDialog = new AlertDialog.Builder(this)
                                 .setTitle(R.string.offline_mode)
-                                .setMessage("Are you sure you want to start the game in offline mode?")
-                                .setPositiveButton("Yes", (dialog2, which2) -> {
+                                .setMessage("Sigur vrei să pornești jocul în modul offline?")
+                                .setPositiveButton("Da", (dialog2, which2) -> {
                                     getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit().putBoolean("offline_mode", true).apply();
                                     // start game
                                     try {
@@ -161,7 +161,7 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                                         e.printStackTrace();
                                     }
                                 })
-                                .setNegativeButton("No", null)
+                                .setNegativeButton("Nu", null)
                                 .create();
                         alertDialog.show();
                     }).setCancelable(false).show();
@@ -288,8 +288,8 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                     if (gameStatus == UpdateActivity.GameStatus.GameUpdateRequired && !Utils.isTester(SplashActivity.this)) {
                         try {
                             new AlertDialog.Builder(SplashActivity.this)
-                                    .setTitle("Update:").setMessage("Game update required! Press 'Update' and download the latest version from the website.")
-                                    .setPositiveButton("Update", (dialog, which) -> {
+                                    .setTitle("Actualizare").setMessage("Este necesară actualizarea jocului. Apasă „Actualizează” pentru a descărca versiunea nouă.")
+                                    .setPositiveButton("Actualizează", (dialog, which) -> {
                                         /*Intent intent = new Intent(SplashActivity.this, UpdateActivity.class);
                                         intent.putExtra("mode", UpdateActivity.UpdateMode.GameUpdate.name());
                                         startActivity(intent);
@@ -329,7 +329,7 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
 
     public void quitApp() {
         if ((System.currentTimeMillis() - quit_time) > 2000) {
-            Toast.makeText(this, "Press again to quit.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Apasă din nou pentru a ieși.", Toast.LENGTH_LONG).show();
             quit_time = System.currentTimeMillis();
         } else {
             finish();

@@ -67,14 +67,14 @@ public class Scoreboard {
 
     public void clearStats() {
         scoreboard_server.setText("SA-MP Mobile");
-        scoreboard_players.setText("Players: 1000");
+        scoreboard_players.setText("Jucători: 1000");
         playerData.clear();
         scoreboardAdapter.notifyDataSetChanged();
     }
 
     public void setStats(String server, int players) {
         scoreboard_server.setText(server);
-        scoreboard_players.setText("Players: " + players);
+        scoreboard_players.setText("Jucători: " + players);
     }
 
     public void addPlayer(int id, String name, int score, int ping, String color) {

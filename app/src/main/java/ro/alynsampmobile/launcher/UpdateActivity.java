@@ -61,9 +61,9 @@ public class UpdateActivity extends AppCompatActivity {
             if (mUpdateMode == UpdateMode.GameUpdate) {
                 boolean skipCheck = getIntent().getBooleanExtra("skip_check", false);
                 if (skipCheck) {
-                    ((MaterialTextView) findViewById(R.id.update_state)).setText("Mengunduh data");
+                    ((MaterialTextView) findViewById(R.id.update_state)).setText("Se descarcă datele");
                     ((MaterialTextView) findViewById(R.id.progress)).setText("0%");
-                    ((MaterialTextView) findViewById(R.id.size)).setText("Menyiapkan berkas permainan...  •  Jangan tutup aplikasi");
+                    ((MaterialTextView) findViewById(R.id.size)).setText("Se pregătesc fișierele jocului...  •  Nu închide aplicația");
                     Message outMsg = Message.obtain(null, 1);
                     outMsg.replyTo = mMessenger;
                     try {
@@ -112,7 +112,7 @@ public class UpdateActivity extends AppCompatActivity {
                 case 2:
                     Log.i("UpdateActivity", "UpdateService.FINISH_UPDATE_GAME");
                     resetProgress(true, 100, 100);
-                    ((MaterialTextView) findViewById(R.id.update_state)).setText("Mengunduh data");
+                    ((MaterialTextView) findViewById(R.id.update_state)).setText("Se descarcă datele");
                     ((MaterialTextView) findViewById(R.id.progress)).setText("100%");
                     if (msg.getData().getBoolean(NotificationCompat.CATEGORY_STATUS, false)) {
                         Intent intent = new Intent(UpdateActivity.this, SplashActivity.class);
@@ -143,9 +143,9 @@ public class UpdateActivity extends AppCompatActivity {
                                 }
                                 break;
                             case CheckUpdate:
-                                ((MaterialTextView) findViewById(R.id.update_state)).setText("Memeriksa data");
+                                ((MaterialTextView) findViewById(R.id.update_state)).setText("Se verifică datele");
                                 ((MaterialTextView) findViewById(R.id.progress)).setText("•••");
-                                ((MaterialTextView) findViewById(R.id.size)).setText("Memindai dan menyiapkan berkas permainan");
+                                ((MaterialTextView) findViewById(R.id.size)).setText("Se scanează și se pregătesc fișierele jocului");
                                 if (msg.getData().getBoolean("withProgress", false)) {
                                     long total = msg.getData().getLong("total", 0);
                                     long current = msg.getData().getLong("current", 0);
@@ -155,12 +155,12 @@ public class UpdateActivity extends AppCompatActivity {
                                     progressBar.setProgress((int) (current / 1000));
                                     long percent = (((long) 100) * current) / (total + 1);
                                     ((MaterialTextView) findViewById(R.id.progress)).setText(percent + "%");
-                                    ((MaterialTextView) findViewById(R.id.size)).setText(Utils.convertBytesToString(current) + " / " + Utils.convertBytesToString(total) + "  •  Jangan tutup aplikasi");
+                                    ((MaterialTextView) findViewById(R.id.size)).setText(Utils.convertBytesToString(current) + " / " + Utils.convertBytesToString(total) + "  •  Nu închide aplicația");
                                 }
                                 break;
                             case DownloadGame:
                             case DownloadGameFiles:
-                                ((MaterialTextView) findViewById(R.id.update_state)).setText("Mengunduh data");
+                                ((MaterialTextView) findViewById(R.id.update_state)).setText("Se descarcă datele");
                                 if (msg.getData().getBoolean("withProgress", false)) {
                                     long total = msg.getData().getLong("total", 0);
                                     long current = msg.getData().getLong("current", 0);
@@ -172,7 +172,7 @@ public class UpdateActivity extends AppCompatActivity {
                                     progressBar.setProgress((int) (current / 1000));
                                     long percent = (((long) 100) * current) / (total + 1);
                                     ((MaterialTextView) findViewById(R.id.progress)).setText(percent + "%");
-                                    ((MaterialTextView) findViewById(R.id.size)).setText(Utils.convertBytesToString(current) + " / " + Utils.convertBytesToString(total) + "  •  Jangan tutup aplikasi");
+                                    ((MaterialTextView) findViewById(R.id.size)).setText(Utils.convertBytesToString(current) + " / " + Utils.convertBytesToString(total) + "  •  Nu închide aplicația");
 
                                     Log.i("UpdateActivity", '[' + filename + "] total = " + total + " | current = " + current + " + " + percent + "%");
                                 }
@@ -184,9 +184,9 @@ public class UpdateActivity extends AppCompatActivity {
                     Log.e("UpdateActivity", "UpdateActivity -> UpdateService.UPDATE_STATUS_ERROR");
                     try {
                         new AlertDialog.Builder(UpdateActivity.this)
-                                .setTitle("Update:")
-                                .setMessage("Failed to download the update!")
-                                .setPositiveButton("Ok", (dialog, which) -> {
+                                .setTitle("Actualizare")
+                                .setMessage("Descărcarea actualizării a eșuat.")
+                                .setPositiveButton("Bine", (dialog, which) -> {
                                     startActivity(new Intent(UpdateActivity.this, SplashActivity.class));
                                     finish();
                                 }).setCancelable(false).show();
@@ -213,9 +213,9 @@ public class UpdateActivity extends AppCompatActivity {
 
         boolean skipCheck = getIntent().getBooleanExtra("skip_check", false);
         if (skipCheck) {
-            ((MaterialTextView) findViewById(R.id.update_state)).setText("Mengunduh data");
+            ((MaterialTextView) findViewById(R.id.update_state)).setText("Se descarcă datele");
             ((MaterialTextView) findViewById(R.id.progress)).setText("0%");
-            ((MaterialTextView) findViewById(R.id.size)).setText("Menyiapkan berkas permainan...  •  Jangan tutup aplikasi");
+            ((MaterialTextView) findViewById(R.id.size)).setText("Se pregătesc fișierele jocului...  •  Nu închide aplicația");
         } else {
             resetProgress(false, 0, 0);
         }
@@ -248,10 +248,10 @@ public class UpdateActivity extends AppCompatActivity {
 
     private void resetProgress(boolean withProgress, long total, long current) {
         ProgressBar progressBar = findViewById(R.id.progressBar);
-        ((MaterialTextView) findViewById(R.id.update_state)).setText("Memeriksa data");
+        ((MaterialTextView) findViewById(R.id.update_state)).setText("Se verifică datele");
         ((MaterialTextView) findViewById(R.id.progress)).setText("•••");
         ((MaterialTextView) findViewById(R.id.filename)).setText("");
-        ((MaterialTextView) findViewById(R.id.size)).setText("Memindai dan menyiapkan berkas permainan");
+        ((MaterialTextView) findViewById(R.id.size)).setText("Se scanează și se pregătesc fișierele jocului");
         progressBar.setIndeterminate(true);
         if (withProgress) {
             progressBar.setMax((int) total);
@@ -269,7 +269,7 @@ public class UpdateActivity extends AppCompatActivity {
 
     public void quitApp() {
         if ((System.currentTimeMillis() - quit_time) > 2000) {
-            Toast.makeText(this, "Press again to quit.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Apasă din nou pentru a ieși.", Toast.LENGTH_LONG).show();
             quit_time = System.currentTimeMillis();
         } else {
             finish();

@@ -15,7 +15,7 @@ extern NetGame* pNetGame;
 void EditObject::startEditAttachedObject(int slot)
 {
 	if (!pNetGame->GetPlayerPool()->GetLocalPlayer()->GetPlayerPed()->IsValidAttach(slot)) {
-		pUI->chat()->addDebugMessage("Invalid attach slot %d", slot);
+		pUI->chat()->addDebugMessage("Pozitie de atasare invalida: %d", slot);
 		return;
 	}
 
@@ -28,7 +28,7 @@ void EditObject::startEditObject(uint16_t objectId)
 {
 	CObject* pObject = pNetGame->GetObjectPool()->GetAt(objectId);
 	if (!pObject) {
-		pUI->chat()->addDebugMessage("Invalid object id %d", objectId);
+		pUI->chat()->addDebugMessage("Identificator de obiect invalid: %d", objectId);
 		return;
 	}
 
@@ -65,7 +65,7 @@ extern "C" JNIEXPORT void JNICALL Java_ro_alynsampmobile_game_ui_widgets_EditObj
 	if (EditObject::m_type == EditObject::TYPE_OBJECT) {
 		pObject = pNetGame->GetObjectPool()->GetAt(EditObject::m_id);
 		if (!pObject) {
-			pUI->chat()->addDebugMessage("Invalid object id %d", EditObject::m_id);
+			pUI->chat()->addDebugMessage("Identificator de obiect invalid: %d", EditObject::m_id);
 			EditObject::showGui(false);
 			return;
 		}
@@ -219,7 +219,7 @@ extern "C" JNIEXPORT void JNICALL Java_ro_alynsampmobile_game_ui_widgets_EditObj
 	if (pNetGame && EditObject::m_type == EditObject::TYPE_OBJECT) {
 		CObject* pObject = pNetGame->GetObjectPool()->GetAt(EditObject::m_id);
 		if (!pObject) {
-			pUI->chat()->addDebugMessage("Invalid object id %d", EditObject::m_id);
+			pUI->chat()->addDebugMessage("Identificator de obiect invalid: %d", EditObject::m_id);
 			goto exit;
 		}
 

@@ -137,7 +137,7 @@ void CVehiclePool::Process()
 bool CVehiclePool::New(NEW_VEHICLE* new_veh)
 {
 	if (m_pVehicles[new_veh->VehicleID]) {
-		if (pUI) pUI->chat()->addDebugMessage("Warning: vehicle %u was not deleted", new_veh->VehicleID);
+		if (pUI) pUI->chat()->addDebugMessage("Atentie: vehiculul %u nu a fost sters.", new_veh->VehicleID);
 		Delete(new_veh->VehicleID);
 	}
 

@@ -37,12 +37,12 @@ function handleLogin(event) {
 
 
     if (username.length < 3) {
-        showError("Please enter a valid username.");
+        showError("Introdu un nume de utilizator valid.");
         return;
     }
 
     if (password.length < 1) {
-        showError("Please enter your password.");
+        showError("Introdu parola.");
         return;
     }
 
@@ -96,13 +96,13 @@ function togglePassword() {
 
         password.type = "text";
 
-        button.innerText = "HIDE";
+        button.innerText = "ASCUNDE";
 
     } else {
 
         password.type = "password";
 
-        button.innerText = "SHOW";
+        button.innerText = "ARATĂ";
     }
 }
 
@@ -143,7 +143,7 @@ function setLoadingState(isLoading) {
 
     if (isLoading) {
 
-        text.innerText = "AUTHENTICATING";
+        text.innerText = "SE AUTENTIFICĂ";
 
         spinner.classList.remove("hidden");
 
@@ -151,7 +151,7 @@ function setLoadingState(isLoading) {
 
     } else {
 
-        text.innerText = "LOGIN";
+        text.innerText = "CONECTARE";
 
         spinner.classList.add("hidden");
 
@@ -177,7 +177,7 @@ function onLoginResponse(data) {
 
             showError(
                 message ||
-                "Invalid username or password."
+                "Nume de utilizator sau parolă incorectă."
             );
 
             return;
@@ -212,7 +212,7 @@ function onLoginResponse(data) {
 
 
         showError(
-            "An unexpected server response was received."
+            "S-a primit un răspuns neașteptat de la server."
         );
     }
 }

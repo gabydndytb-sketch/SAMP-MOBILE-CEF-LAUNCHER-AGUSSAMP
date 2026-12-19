@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Los Santos Roleplay - Login</title>
+    <title>Los Santos Roleplay - Conectare</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,19 +22,19 @@
 
         <div class="panel-header">
             <div class="server-name">LOS SANTOS ROLEPLAY</div>
-            <h1>PLAYER LOGIN</h1>
-            <p>Enter your account credentials to continue.</p>
+            <h1>Autentificare jucător</h1>
+            <p>Introdu datele contului pentru a continua.</p>
         </div>
 
         <div id="error-banner" class="error-banner hidden">
             <span class="error-mark">!</span>
-            <span id="error-message">Invalid username or password.</span>
+            <span id="error-message">Nume de utilizator sau parolă incorectă.</span>
         </div>
 
         <form id="login-form" onsubmit="handleLogin(event)">
 
             <div class="form-group">
-                <label for="username">USERNAME</label>
+                <label for="username">NUME DE UTILIZATOR</label>
 
                 <div class="input-container">
                     <span class="input-prefix">@</span>
@@ -43,7 +43,7 @@
                             type="text"
                             id="username"
                             name="username"
-                            placeholder="Enter username"
+                            placeholder="Introdu numele de utilizator"
                             autocomplete="off"
                             spellcheck="false"
                             maxlength="24"
@@ -53,7 +53,7 @@
             </div>
 
             <div class="form-group">
-                <label for="password">PASSWORD</label>
+                <label for="password">PAROLĂ</label>
 
                 <div class="input-container">
                     <span class="input-prefix password-icon">●</span>
@@ -62,7 +62,7 @@
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="Enter password"
+                            placeholder="Introdu parola"
                             autocomplete="off"
                             maxlength="64"
                             required
@@ -74,7 +74,7 @@
                             class="password-toggle"
                             onclick="togglePassword()"
                     >
-                        SHOW
+                        ARATĂ
                     </button>
                 </div>
             </div>
@@ -83,7 +83,7 @@
                 <label class="remember-container">
                     <input type="checkbox" id="remember">
                     <span class="custom-checkbox"></span>
-                    <span>Remember me</span>
+                    <span>Ține-mă minte</span>
                 </label>
             </div>
 
@@ -96,7 +96,7 @@
                         class="action-button cancel-button"
                         onclick="handleCancel()"
                 >
-                    CANCEL
+                    ANULEAZĂ
                 </button>
 
                 <button
@@ -104,7 +104,7 @@
                         id="login-button"
                         class="action-button login-button"
                 >
-                    <span id="login-button-text">LOGIN</span>
+                    <span id="login-button-text">CONECTARE</span>
                     <span id="login-spinner" class="spinner hidden"></span>
                 </button>
 

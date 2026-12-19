@@ -123,7 +123,7 @@ void CEntity::SetModelIndex(uint uiModel)
 			sleep(1);
 
 			if (iTryCount > 200) {
-				pUI->chat()->addDebugMessage("Warning: Model %u wouldn't load in time!", uiModel);
+				pUI->chat()->addDebugMessage("Atentie: modelul %u nu s-a incarcat la timp.", uiModel);
 				return;
 			}
 

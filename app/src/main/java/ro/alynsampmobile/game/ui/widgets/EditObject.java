@@ -80,48 +80,48 @@ public class EditObject {
         attach_leftright = activity.findViewById(R.id.attach_leftright);
         attach_leftright.setOnClickListener(view -> {
             active_button = BUTTON_LEFT_RIGHT;
-            attach_text_description.setText("Set Left / Right");
+            attach_text_description.setText("Setează stânga / dreapta");
             SelectetItem(view);
         });
 
         attach_topbott = activity.findViewById(R.id.attach_topbott);
         attach_topbott.setOnClickListener(view -> {
             active_button = BUTTON_UP_DOWN;
-            attach_text_description.setText("Set Top / Bottom");
+            attach_text_description.setText("Setează sus / jos");
             SelectetItem(view);
         });
 
         attach_pushpull = activity.findViewById(R.id.attach_pushpull);
         attach_pushpull.setOnClickListener(view -> {
             active_button = BUTTON_PUSH_PULL;
-            attach_text_description.setText("Set Push / Pull");
+            attach_text_description.setText("Împinge / trage");
             SelectetItem(view);
         });
 
         attach_scale = activity.findViewById(R.id.attach_scale);
         attach_scale.setOnClickListener(view -> {
-            attach_text_description.setText("Set Scale");
+            attach_text_description.setText("Setează scalarea");
             active_button = BUTTON_SCALE;
             SelectetItem(view);
         });
 
         attach_rotX = activity.findViewById(R.id.attach_rotX);
         attach_rotX.setOnClickListener(view -> {
-            attach_text_description.setText("Set Rotation X");
+            attach_text_description.setText("Setează rotația X");
             active_button = BUTTON_ROT_X;
             SelectetItem(view);
         });
 
         attach_rotY = activity.findViewById(R.id.attach_rotY);
         attach_rotY.setOnClickListener(view -> {
-            attach_text_description.setText("Set Rotation Y");
+            attach_text_description.setText("Setează rotația Y");
             active_button = BUTTON_ROT_Y;
             SelectetItem(view);
         });
 
         attach_rotZ = activity.findViewById(R.id.attach_rotZ);
         attach_rotZ.setOnClickListener(view -> {
-            attach_text_description.setText("Set Rotation Z");
+            attach_text_description.setText("Setează rotația Z");
             active_button = BUTTON_ROT_Z;
             SelectetItem(view);
         });

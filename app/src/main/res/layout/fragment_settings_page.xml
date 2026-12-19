@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="PENGATURAN"
+                android:text="SETĂRI"
                 android:textColor="#FFFFFF"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold" />
@@ -92,7 +92,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="KIRIM LOG"
+                android:text="TRIMITE JURNALUL"
                 android:textColor="#FFFFFF"
                 android:textSize="@dimen/_11ssp"
                 android:textStyle="bold" />
@@ -142,7 +142,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="UKURAN TEKS OBROLAN"
+                        android:text="DIMENSIUNEA TEXTULUI DIN CHAT"
                         android:textColor="#FFFFFF"
                         android:textSize="@dimen/_11ssp"
                         android:textStyle="bold" />
@@ -226,7 +226,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="MAKSIMUM BARIS OBROLAN"
+                        android:text="NUMĂR MAXIM DE LINII ÎN CHAT"
                         android:textColor="#FFFFFF"
                         android:textSize="@dimen/_11ssp"
                         android:textStyle="bold" />
@@ -310,7 +310,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/montserrat_bold"
-                        android:text="BATAS FPS"
+                        android:text="LIMITĂ FPS"
                         android:textColor="#FFFFFF"
                         android:textSize="@dimen/_11ssp"
                         android:textStyle="bold" />
@@ -402,7 +402,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Tampilkan FPS"
+                            android:text="Afișează FPS"
                             android:textColor="#FFFFFF"
                             android:textSize="@dimen/_10ssp"
                             android:textStyle="bold" />
@@ -432,7 +432,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Obrolan Suara"
+                            android:text="Chat vocal"
                             android:textColor="#FFFFFF"
                             android:textSize="@dimen/_10ssp"
                             android:textStyle="bold" />
@@ -461,7 +461,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="HUD Kustom"
+                            android:text="HUD personalizat"
                             android:textColor="#FFFFFF"
                             android:textSize="@dimen/_10ssp"
                             android:textStyle="bold" />
@@ -500,7 +500,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Keyboard Sistem"
+                            android:text="Tastatura sistemului"
                             android:textColor="#FFFFFF"
                             android:textSize="@dimen/_10ssp"
                             android:textStyle="bold" />
@@ -530,7 +530,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="Waktu di Obrolan"
+                            android:text="Ora în chat"
                             android:textColor="#FFFFFF"
                             android:textSize="@dimen/_10ssp"
                             android:textStyle="bold" />
