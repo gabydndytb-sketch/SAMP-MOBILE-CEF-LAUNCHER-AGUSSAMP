@@ -142,6 +142,11 @@ public class InformationPageFragment extends Fragment {
             return;
         }
 
+        if (!Utils.hasInstalledGameFiles(requireContext())) {
+            Toast.makeText(requireContext(), "Fișierele jocului nu sunt instalate. Conectează-te la internet și încearcă din nou.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
         if (nickname.length() > 24) {
             Toast.makeText(requireContext(), "Numele de utilizator nu poate depăși 24 de caractere.", Toast.LENGTH_SHORT).show();
             return;

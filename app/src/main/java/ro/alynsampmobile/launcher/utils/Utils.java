@@ -68,6 +68,11 @@ public class Utils {
 
     public static GPUType GPU_TYPE = GPUType.NONE;
 
+    public static boolean hasInstalledGameFiles(Context context) {
+        return context.getSharedPreferences("samp_settings", Context.MODE_PRIVATE)
+                .getBoolean("game_files_installed", false);
+    }
+
     public static boolean appStatus() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Future<Boolean> future = executor.submit(() -> {

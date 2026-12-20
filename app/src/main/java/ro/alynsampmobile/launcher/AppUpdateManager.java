@@ -1,8 +1,10 @@
 package ro.alynsampmobile.launcher;
 
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -43,6 +45,8 @@ public final class AppUpdateManager {
     private static final String RELEASE_DOWNLOAD_PREFIX =
             "https://github.com/gabydndytb-sketch/SAMP-MOBILE-CEF-LAUNCHER-AGUSSAMP/releases/download/";
     private static final String APK_NAME = "alyn_sampmobile.apk";
+    private static final String UPDATE_PREFERENCES = "app_update";
+    private static final String VERSION_BEFORE_INSTALL = "version_before_install";
 
     private final MainActivity activity;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -61,6 +65,17 @@ public final class AppUpdateManager {
 
     public AppUpdateManager(MainActivity activity) {
         this.activity = activity;
+    }
+
+    static boolean consumePendingAppUpdate(Context context) {
+        SharedPreferences preferences =
+                context.getSharedPreferences(UPDATE_PREFERENCES, Context.MODE_PRIVATE);
+        String previousVersion = preferences.getString(VERSION_BEFORE_INSTALL, null);
+        if (previousVersion == null) {
+            return false;
+        }
+        preferences.edit().remove(VERSION_BEFORE_INSTALL).apply();
+        return !previousVersion.equals(BuildConfig.VERSION_NAME);
     }
 
     public void checkForUpdate() {
@@ -390,6 +405,10 @@ public final class AppUpdateManager {
                     activity,
                     activity.getPackageName() + ".provider",
                     apkFile);
+            activity.getSharedPreferences(UPDATE_PREFERENCES, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(VERSION_BEFORE_INSTALL, BuildConfig.VERSION_NAME)
+                    .apply();
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

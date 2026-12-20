@@ -21,6 +21,7 @@ import java.util.List;
 import ro.alynsampmobile.launcher.R;
 import ro.alynsampmobile.launcher.databinding.FragmentServersPageBinding;
 import ro.alynsampmobile.launcher.ui.adapter.ServerPickerAdapter;
+import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class ServersPageFragment extends Fragment {
@@ -103,6 +104,14 @@ public class ServersPageFragment extends Fragment {
         } else if (title.equals(getString(R.string.favorite_servers))) {
             selectedFragment = new FavoriteServersFragment();
         } else if (title.equals(getString(R.string.offline_mode))) {
+            if (!Utils.hasInstalledGameFiles(requireContext())) {
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("Lipsesc fișierele jocului")
+                        .setMessage("Conectează-te la internet și instalează fișierele jocului înainte de pornirea offline.")
+                        .setPositiveButton("Bine", null)
+                        .show();
+                return;
+            }
             AlertDialog alertDialog = new AlertDialog.Builder(getContext())
                     .setTitle(R.string.offline_mode)
                     .setMessage("Sigur vrei să pornești jocul în modul offline?")

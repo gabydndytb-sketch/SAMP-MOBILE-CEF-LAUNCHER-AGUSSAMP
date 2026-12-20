@@ -1,5 +1,6 @@
 package ro.alynsampmobile.launcher;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -279,6 +280,13 @@ public class MainActivity extends AppCompatActivity implements MaxAdListener, Ma
     @Override
     protected void onResume() {
         super.onResume();
+        if (AppUpdateManager.consumePendingAppUpdate(this)) {
+            Intent intent = new Intent(this, SplashActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+            return;
+        }
         if (appUpdateManager != null) {
             appUpdateManager.onResume();
         }

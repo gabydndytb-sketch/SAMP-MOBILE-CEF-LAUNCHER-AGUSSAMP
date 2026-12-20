@@ -70,6 +70,7 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().permitAll().build());
 
         super.onCreate(savedInstanceState);
+        AppUpdateManager.consumePendingAppUpdate(this);
         setContentView(R.layout.activity_splash);
         ImmersiveMode.hideSystemBars(this);
 
@@ -157,12 +158,19 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                         dialog.dismiss();
                         startApp();
                     }).setNegativeButton("Mod offline", (dialog, which) -> {
+                        if (!Utils.hasInstalledGameFiles(this)) {
+                            new AlertDialog.Builder(this)
+                                    .setTitle("Lipsesc fișierele jocului")
+                                    .setMessage("Conectează-te la internet pentru a descărca fișierele jocului înainte de pornirea offline.")
+                                    .setPositiveButton("Bine", null)
+                                    .show();
+                            return;
+                        }
                         AlertDialog alertDialog = new AlertDialog.Builder(this)
                                 .setTitle(R.string.offline_mode)
                                 .setMessage("Sigur vrei să pornești jocul în modul offline?")
                                 .setPositiveButton("Da", (dialog2, which2) -> {
                                     getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit().putBoolean("offline_mode", true).apply();
-                                    // start game
                                     try {
                                         Intent intent = new Intent(this, ro.alynsampmobile.game.SAMP.class);
                                         intent.putExtra("extra_check", "alynsampmobile1337");
@@ -295,7 +303,19 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                 if (!Utils.appStatus()) {
                     Utils.showAppStatusWarning(SplashActivity.this);
                 } else {
-                    if (gameStatus == UpdateActivity.GameStatus.GameUpdateRequired && !Utils.isTester(SplashActivity.this)) {
+                    if (gameStatus == UpdateActivity.GameStatus.Undefined) {
+                        if (Utils.hasInstalledGameFiles(SplashActivity.this)) {
+                            startMain();
+                        } else {
+                            new AlertDialog.Builder(SplashActivity.this)
+                                    .setTitle("Fișierele jocului nu sunt disponibile")
+                                    .setMessage("Nu s-a putut verifica lista fișierelor jocului. Verifică conexiunea sau încearcă din nou mai târziu.")
+                                    .setPositiveButton("Reîncearcă", (dialog, which) -> checkUpdate())
+                                    .setNegativeButton("Deschide launcherul", (dialog, which) -> startMain())
+                                    .setCancelable(false)
+                                    .show();
+                        }
+                    } else if (gameStatus == UpdateActivity.GameStatus.GameUpdateRequired && !Utils.isTester(SplashActivity.this)) {
                         try {
                             new AlertDialog.Builder(SplashActivity.this)
                                     .setTitle("Actualizare").setMessage("Este necesară actualizarea jocului. Apasă „Actualizează” pentru a descărca versiunea nouă.")

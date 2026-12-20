@@ -140,7 +140,9 @@ public class UpdateService extends Service {
                 @Override
                 public void onResponse(@NonNull Call call, @NonNull Response response) {
                     try {
-                        assert response.body() != null;
+                        if (!response.isSuccessful() || response.body() == null) {
+                            throw new IOException("Game update check returned HTTP " + response.code());
+                        }
                         String responseBody = response.body().string();
                         JSONObject data = new JSONObject(responseBody);
 
@@ -176,7 +178,7 @@ public class UpdateService extends Service {
 
                         setUpdateStatus(UpdateActivity.UpdateStatus.Undefined);
                     } catch (Exception e) {
-                        Log.e("UpdateService", Objects.requireNonNull(e.getMessage()));
+                        Log.e("UpdateService", "Could not check or download game file manifest", e);
                         mGameStatus = UpdateActivity.GameStatus.Undefined;
                         Message outMsg = Message.obtain(mInHandler, 5);
                         outMsg.getData().putString(NotificationCompat.CATEGORY_STATUS, mGameStatus.name());
@@ -259,11 +261,12 @@ public class UpdateService extends Service {
     }
 
         public void checkGameFilesUpdate(String list_url, String samp_list_url) throws Exception {
-        Log.d("UpdateService", "checkGameFilesUpdate (bypass, data manual)");
-
+            Log.d("UpdateService", "checkGameFilesUpdate");
         mUpdateFilesSizeTotal = 0;
         mUpdateFiles.clear();
-        if (true) return;   // bypass: tidak ambil daftar file dari server
+            if (list_url == null || list_url.trim().isEmpty()) {
+                throw new IOException("Game file manifest URL is missing");
+            }
 
         String data_str = Utils.getStringOutputByURL(list_url);
         JSONObject data_json = new JSONObject(data_str);
@@ -277,8 +280,24 @@ public class UpdateService extends Service {
             Log.d("UpdateService", "checkGameFilesUpdate -> samp_list_url is empty");
         }
 
+        if (dataList.isEmpty()) {
+            throw new IOException("Game file manifest contains no files");
+        }
+
+        File gameFilesRoot = getExternalFilesDir(null);
+        if (gameFilesRoot == null) {
+            throw new IOException("Game files directory is unavailable");
+        }
+        String rootPath = gameFilesRoot.getCanonicalPath() + File.separator;
+
         for (FileData fileData : dataList) {
-            File forCheck = new File(getExternalFilesDir(null), fileData.getPath());
+            if (fileData.getPath().trim().isEmpty()) {
+                throw new IOException("Game file manifest contains an empty path");
+            }
+            File forCheck = new File(gameFilesRoot, fileData.getPath()).getCanonicalFile();
+            if (!forCheck.getPath().startsWith(rootPath)) {
+                throw new IOException("Game file manifest contains an invalid path");
+            }
 
             boolean modifyFiles = getSharedPreferences("samp_settings", Context.MODE_PRIVATE).getBoolean("modify_files", false);
 
@@ -301,6 +320,9 @@ public class UpdateService extends Service {
             mUpdateFiles.add(fileData);
             mUpdateFilesSizeTotal += fileData.getSize();
         }
+        getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit()
+                .putBoolean("game_files_installed", mUpdateFiles.isEmpty())
+                .apply();
     }
 
     public void setUpdateStatus(UpdateActivity.UpdateStatus status) {
@@ -326,6 +348,9 @@ public class UpdateService extends Service {
             downloadGameFiles();
             return;
         }
+        getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit()
+                .putBoolean("game_files_installed", true)
+                .apply();
         Log.d("UpdateService", "updateGameFiles");
         Message outMsg = Message.obtain(mInHandler, 1);
         outMsg.getData().putBoolean(NotificationCompat.CATEGORY_STATUS, true);
@@ -356,16 +381,31 @@ public class UpdateService extends Service {
             Log.i("UpdateService", i.element + " | filePath = " + fileData.getPath());
             Log.i("UpdateService", "Request uri = " + fileData.getUrl());
 
-            File dir = new File(getExternalFilesDir(null), fileData.getPath()).getParentFile();
-            if (!dir.exists()) dir.mkdirs();
-
-            final File file = new File(getExternalFilesDir(null), fileData.getPath());
-            if (file.exists()) file.delete();
+            File gameFilesRoot = getExternalFilesDir(null);
+            if (gameFilesRoot == null) {
+                mUpdateFiles.add(fileData);
+                mDownloadingStatus = false;
+                continue;
+            }
+            final File file = new File(gameFilesRoot, fileData.getPath());
+            File dir = file.getParentFile();
+            if (dir == null || (!dir.exists() && !dir.mkdirs())) {
+                Log.e("UpdateService", "Could not create game file directory: " + file.getPath());
+                mUpdateFiles.add(fileData);
+                mDownloadingStatus = false;
+                continue;
+            }
+            if (file.exists() && !file.delete()) {
+                Log.e("UpdateService", "Could not replace game file: " + file.getPath());
+                mUpdateFiles.add(fileData);
+                mDownloadingStatus = false;
+                continue;
+            }
 
             final Ref.LongRef mLastDownloadedBytesTime = new Ref.LongRef();
             mLastDownloadedBytesTime.element = System.currentTimeMillis();
             mDownloadingStatus = true;
-            PRDownloader.download(fileData.getUrl(), dir.toString(), fileData.getName()).build().
+            PRDownloader.download(fileData.getUrl(), dir.toString(), file.getName()).build().
                     setOnStartOrResumeListener(null).
                     setOnPauseListener(null).
                     setOnCancelListener(null).
@@ -395,17 +435,17 @@ public class UpdateService extends Service {
                         @Override
                         public void onDownloadComplete() {
                             Log.d("UpdateService", "onDownloadComplete");
-                            mDownloadingStatus = false;
                             mUpdateFilesSizeCurrent.element += fileData.getSize();
+                            mDownloadingStatus = false;
                         }
 
                         @Override
                         public void onError(Error error) {
-                            mDownloadingStatus = false;
                             mUpdateFiles.add(tempUpdateFiles.get(i.element));
                             mDownloadFailedOffset += 1;
                             mUpdateFilesSizeTotal -= fileData.getSize();
                             Log.d("UpdateService", "onError. ServerError = " + (error != null ? error.isServerError() : null) + ". ConnectionError = " + (error != null ? error.isConnectionError() : null));
+                            mDownloadingStatus = false;
                         }
                     });
             do {
@@ -419,7 +459,47 @@ public class UpdateService extends Service {
         mDownloadingStatus = false;
         sendLoadingScreen(false, "", 0, 0);
 
+        if (!mUpdateFiles.isEmpty()) {
+            reportGameFileDownloadFailure("Could not report game file download failure");
+            return;
+        }
+
+        for (FileData fileData : tempUpdateFiles) {
+            File gameFilesRoot = getExternalFilesDir(null);
+            File downloadedFile = gameFilesRoot == null
+                    ? null
+                    : new File(gameFilesRoot, fileData.getPath());
+            if (downloadedFile == null || !downloadedFile.isFile()
+                    || downloadedFile.length() != fileData.getSize()) {
+                Log.e("UpdateService", "Downloaded game file failed validation: " + fileData.getPath());
+                mUpdateFiles.add(fileData);
+            }
+        }
+        if (!mUpdateFiles.isEmpty()) {
+            reportGameFileDownloadFailure("Could not report invalid game files");
+            return;
+        }
+
+        getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit()
+                .putBoolean("game_files_installed", true)
+                .apply();
         updateGame();
+    }
+
+    private void reportGameFileDownloadFailure(String logMessage) {
+        getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit()
+                .putBoolean("game_files_installed", false)
+                .apply();
+        Message errorMsg = Message.obtain(mInHandler, 9);
+        errorMsg.replyTo = mMessenger;
+        Messenger messenger = mActivityMessenger;
+        if (messenger != null) {
+            try {
+                messenger.send(errorMsg);
+            } catch (RemoteException e) {
+                Log.e("UpdateService", logMessage, e);
+            }
+        }
     }
 
     private void sendLoadingScreen(final boolean unpacking, final String fileName, final long current, final long total) {

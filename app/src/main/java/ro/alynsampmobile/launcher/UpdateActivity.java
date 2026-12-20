@@ -193,8 +193,8 @@ public class UpdateActivity extends AppCompatActivity {
                     Log.e("UpdateActivity", "UpdateActivity -> UpdateService.UPDATE_STATUS_ERROR");
                     try {
                         new AlertDialog.Builder(UpdateActivity.this)
-                                .setTitle("Actualizare")
-                                .setMessage("Descărcarea actualizării a eșuat.")
+                                .setTitle("Fișierele jocului")
+                                .setMessage("Unele fișiere ale jocului nu s-au descărcat sau nu au trecut verificarea. Verifică internetul și încearcă din nou.")
                                 .setPositiveButton("Bine", (dialog, which) -> {
                                     startActivity(new Intent(UpdateActivity.this, SplashActivity.class));
                                     finish();
