@@ -97,6 +97,8 @@ Setelah proses build berhasil:
 
 Setelah versi dengan fitur update di dalam aplikasi terpasang, launcher akan memeriksa GitHub Releases saat dibuka. Jika ada versi baru, pilih **Actualizează** untuk mengunduh APK, lalu konfirmasi pemasangan di Android.
 
+Setiap push ke branch `main` yang mengubah aplikasi akan membangun APK release bertanda tangan dan menerbitkannya sebagai GitHub Release menggunakan `versionName` dari `app/build.gradle`. Launcher akan mendeteksi release terbaru secara otomatis. Pengguna tetap perlu menyetujui unduhan dan pemasangan APK melalui Android.
+
 ## Konfigurasi HTML CEF / WebView
 
 Lokasi penyimpanan file HTML untuk antarmuka WebView/CEF:

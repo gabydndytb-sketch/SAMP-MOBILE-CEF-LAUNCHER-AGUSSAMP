@@ -1,0 +1,66 @@
+name: Publish Android APK Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "build.gradle"
+      - "gradle/**"
+      - "gradle.properties"
+      - "settings.gradle"
+      - ".github/workflows/publish-apk-release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;25.1.8937393" "cmake;3.22.1"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build signed release APK
+        run: bash ./gradlew --no-daemon assembleRelease
+
+      - name: Publish APK as a GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version_name="$(sed -nE 's/^[[:space:]]*versionName[[:space:]]+"([^"]+)".*/\1/p' app/build.gradle | head -n 1)"
+          if [ -z "$version_name" ]; then
+            echo "Could not read versionName from app/build.gradle" >&2
+            exit 1
+          fi
+
+          tag="v${version_name}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; increment versionName before publishing." >&2
+            exit 1
+          fi
+
+          gh release create "$tag" \
+            app/build/outputs/apk/release/alyn_sampmobile.apk \
+            --target "$GITHUB_SHA" \
+            --title "CROWN.MP $tag" \
+            --notes "Automated Android APK release for version ${version_name}."
